@@ -10,7 +10,7 @@ export default mutation({
   },
   handler: withUser(async ({ db, user }, { gameId, next }): Promise<void> => {
     console.log({ gameId, next });
-    var game = await db.get(gameId);
+    var game = await db.get('games', gameId);
     if (!game) throw Error('Game not found');
     if (user._id !== game.user1 && user._id !== game.user2) {
       throw Error("User trying to start someone else's round");
