@@ -18,7 +18,7 @@ export default mutation({
       return false;
     }
 
-    const game = await db.get(gameId);
+    const game = await db.get('games', gameId);
     if (!game) throw Error('Game not found');
     if (game.currentRound < 0) {
       return true;

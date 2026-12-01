@@ -8,7 +8,7 @@ const LEAVE_PENALTY = 100;
 export default mutation({
   args: { gameId: v.id('games') },
   handler: withUser(async ({ db, user }, { gameId }) => {
-    const game = await db.get(gameId);
+    const game = await db.get('games', gameId);
     if (!game) throw Error('Game not found');
     if (game.winner > 0) {
       // Game already has an outcome.

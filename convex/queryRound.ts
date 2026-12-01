@@ -7,7 +7,7 @@ export default query({
   args: { gameId: v.id('games') },
   handler: withUser(async ({ db, user }, { gameId }) => {
     console.log('query round...');
-    const game = await db.get(gameId);
+    const game = await db.get('games', gameId);
     if (!game) throw Error('Game not found');
     if (game.currentRound === -1) {
       return null;

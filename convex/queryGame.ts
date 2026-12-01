@@ -8,7 +8,7 @@ export default query({
     gameId: v.id('games'),
   },
   handler: withUser(async ({ db, user }, { gameId }): Promise<BackendGame> => {
-    const game = await db.get(gameId);
+    const game = await db.get('games', gameId);
     if (!game) throw Error('Game not found');
     const user1 = (await db.get(game.user1))!;
     const user2 = game.user2 ? await db.get(game.user2) : null;
